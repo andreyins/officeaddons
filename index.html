@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hermes Word Assistant — установка надстройки</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f7fb;
+        --card: #ffffff;
+        --text: #1c2430;
+        --muted: #5a6676;
+        --accent: #1f5fbf;
+        --accent-text: #ffffff;
+        --border: #d9e0ea;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12161d;
+          --card: #1b222c;
+          --text: #e8edf4;
+          --muted: #9aa7b8;
+          --accent: #5b9bff;
+          --accent-text: #0b1220;
+          --border: #2c3746;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 32px 20px 48px;
+      }
+      h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+      h2 { font-size: 19px; margin: 28px 0 10px; }
+      p { margin: 0 0 12px; }
+      .lead { color: var(--muted); font-size: 17px; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px 22px;
+        margin-top: 20px;
+      }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+      .btn {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .btn.primary { background: var(--accent); color: var(--accent-text); }
+      .btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      ol, ul { margin: 0; padding-left: 22px; }
+      li { margin-bottom: 6px; }
+      code {
+        font-family: Consolas, "Cascadia Mono", monospace;
+        font-size: 0.93em;
+        background: color-mix(in srgb, var(--border) 45%, transparent);
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+      .muted { color: var(--muted); font-size: 14px; }
+      .note {
+        border-left: 4px solid var(--accent);
+        padding: 10px 14px;
+        background: color-mix(in srgb, var(--accent) 8%, transparent);
+        border-radius: 0 8px 8px 0;
+        margin-top: 14px;
+      }
+      footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+      a { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Hermes Word Assistant</h1>
+      <p class="lead">
+        Надстройка для Microsoft Word (Windows): чат с агентом Hermes, правки только как
+        отслеживаемые изменения, память с согласия пользователя и журнал аудита.
+      </p>
+
+      <div class="card">
+        <h2 style="margin-top: 0">Установка на домашний компьютер</h2>
+        <div class="actions">
+          <a class="btn primary" href="HermesWordAddin-v1.zip" download>Скачать комплект установки (ZIP)</a>
+          <a class="btn" href="taskpane.html">Открыть панель в браузере</a>
+          <a class="btn" href="manifest.xml">manifest.xml</a>
+        </div>
+        <ol>
+          <li>Скачайте и распакуйте ZIP в любую папку (например, в «Документы»).</li>
+          <li>Полностью закройте Word.</li>
+          <li>
+            Запустите <code>Install.cmd</code> — или откройте
+            <code>Hermes Word Installer.dotm</code>, разрешите макросы и дважды щёлкните
+            по кнопке «Установить надстройку».
+          </li>
+          <li>Откройте Word: вкладка «Главная» → группа «Hermes» → кнопка «Hermes Agent».</li>
+          <li>
+            В панели откройте «Настройки», укажите адрес Hermes API Server (например
+            <code>http://127.0.0.1:8642/v1</code>) и ключ <code>API_SERVER_KEY</code>,
+            затем нажмите «Проверить соединение».
+          </li>
+        </ol>
+        <div class="note">
+          Права администратора не нужны. Ключ API в комплект не входит и хранится только
+          на вашем компьютере в зашифрованном виде. Удаление — <code>Uninstall.cmd</code>
+          или кнопка «Удалить надстройку» в шаблоне.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top: 0">Если Word заблокировал файл шаблона</h2>
+        <p>
+          Правый клик по <code>Hermes Word Installer.dotm</code> → «Свойства» → внизу
+          «Разблокировать» → «ОК». Затем откройте шаблон и нажмите «Включить содержимое»
+          на жёлтой полосе.
+        </p>
+      </div>
+
+      <p class="muted" style="margin-top: 22px">
+        Адрес панели: <span>https://andreyins.github.io/officeaddons/</span> · версия манифеста: 1.0.0.0<br />
+        Для работы панели нужен интернет (GitHub Pages и Office.js), а также доступный
+        Hermes API Server с разрешённым CORS для этого сайта.
+      </p>
+      <footer>
+        Статические файлы сайта публичны. Не размещайте здесь ключи API и другие секреты.
+      </footer>
+    </main>
+  </body>
+</html>
